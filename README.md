@@ -52,8 +52,25 @@ Everything else is a Snowflake object rather than an ordinary table:
 - Model Monitor
 - Optional Event Table
 
+## SQL templates
+
+The [`sql/`](sql/) folder contains ordered Snowflake SQL templates with explicit
+`CHANGE ME` comments for every account-specific name, object, column, Notebook
+Project setting, and project-relative file path.
+
+Start with [`sql/00_READ_FIRST.sql`](sql/00_READ_FIRST.sql), apply its
+replacement map consistently, and follow its safety-gated execution order.
+Use `09_suspend_and_rollback.sql` only for an intentional operational stop or
+rollback.
+
+The SQL templates create Snowflake infrastructure and the Task Graph. They do
+not insert fake feature, training, scoring, or monitor procedures: those
+account-specific execution objects must already implement the contracts
+documented in `06_task_graph.sql`.
+
 ## Repository map
 
+- [Commented SQL templates](sql/00_READ_FIRST.sql)
 - [Minimal scope](docs/minimal-scope.md)
 - [Architecture](docs/architecture.md)
 - [Tables and Snowflake objects](docs/object-inventory.md)
